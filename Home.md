@@ -6,3 +6,23 @@ Just some notes if someone is "finding" this...
 * The same applies to recipes-security/optee-imx/optee-os_3.10.0.imx.bbappend => %, different version, 5.10
 * I didn't test these changes yet (I disabled those recipes for now).
 * Qt5 needs to be replaced by Qt6, disabled/removed for now. IMHO, of course.
+
+
+[dietmar@imac5k meta-maaxboard] git status | grep -v .DS_Store
+On branch kirkstone
+Your branch is up to date with 'origin/kirkstone'.
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   conf/local.conf.sample
+	deleted:    recipes-connectivity/dhcpcd/dhcpcd_9.4.0.bbappend
+	deleted:    recipes-security/optee-imx/optee-os_3.10.0.imx.bbappend
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	recipes-connectivity/dhcpcd/dhcpcd_9.4.%.bbappend
+	recipes-qt5/
+	recipes-security/optee-imx/optee-os_%.imx.bbappend
+
+no changes added to commit (use "git add" and/or "git commit -a")
