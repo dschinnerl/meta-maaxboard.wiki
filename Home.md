@@ -1,0 +1,6 @@
+Just some notes if someone is "finding" this...
+
+* Regarding dhcpcd, https://docs.yoctoproject.org/3.2.3/ref-manual/migration-3.2.html#dhcp-server-client-replaced. I guess a newer version is in use so changing filename of recipe to dhcpcd_%.bbappend should work.
+* The same applies to recipes-security/optee-imx/optee-os_3.10.0.imx.bbappend => %, different version, 5.10
+* I didn't test this changes yet.
+* Qt5 needs to be replaced by Qt6, disabled/removed for now. IMHO, of course.
