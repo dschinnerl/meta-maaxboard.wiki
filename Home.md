@@ -7,7 +7,7 @@ Just some notes if someone is "finding" this...
 * I didn't test these changes yet (I disabled those recipes for now).
 * Qt5 needs to be replaced by Qt6, disabled/removed for now. IMHO, of course.
 
-
+```
 [dietmar@imac5k meta-maaxboard] git status | grep -v .DS_Store
 On branch kirkstone
 Your branch is up to date with 'origin/kirkstone'.
@@ -26,3 +26,4 @@ Untracked files:
 	recipes-security/optee-imx/optee-os_%.imx.bbappend
 
 no changes added to commit (use "git add" and/or "git commit -a")
+```
