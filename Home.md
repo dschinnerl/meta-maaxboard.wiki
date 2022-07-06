@@ -6,7 +6,7 @@ Just some notes if someone is "finding" this...
 * The same applies to recipes-security/optee-imx/optee-os_3.10.0.imx.bbappend => %, different version, 5.10
 * I didn't test these changes yet (I disabled those recipes for now).
 * Qt5 needs to be replaced by Qt6, disabled/removed for now. IMHO, of course.
-* `conf/local.conf.template`: `IMAGE_INSTALL:remove = "opencv"`
+* `conf/local.conf.template`: `IMAGE_INSTALL:remove = "opencv"` (since it depends on Qt5)
 
 ```
 [dietmar@imac5k meta-maaxboard] git status | grep -v .DS_Store
