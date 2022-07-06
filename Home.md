@@ -9,7 +9,8 @@ Just some notes if someone is "finding" this...
 * `conf/local.conf.template`: `IMAGE_INSTALL:remove = "opencv"` (since it depends on Qt5)
 * https://github.com/Avnet/linux-imx/tree/maaxboard_5.10.35_2.0.0
 ** Currently `sources/meta-imx/meta-bsp/recipes-kernel/linux/linux-imx_5.15.bb` and `linux-imx-headers_5.15.bb` modified.
-*** ```
+
+```
 SRCBRANCH = "maaxboard_5.10.35_2.0.0"
 LOCALVERSION = ""
 KERNEL_SRC ?= "https://github.com/Avnet/linux-imx;protocol=https;branch=${SRCBRANCH}"
