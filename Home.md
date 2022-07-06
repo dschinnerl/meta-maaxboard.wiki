@@ -8,7 +8,7 @@ Just some notes if someone is "finding" this...
 * Qt5 needs to be replaced by Qt6, disabled/removed for now. IMHO, of course.
 * `conf/local.conf.template`: `IMAGE_INSTALL:remove = "opencv"` (since it depends on Qt5)
 * https://github.com/Avnet/linux-imx/tree/maaxboard_5.10.35_2.0.0
-  * Currently `sources/meta-imx/meta-bsp/recipes-kernel/linux/linux-imx_5.15.bb` and `linux-imx-headers_5.15.bb` modified. (=> Should be fixed at `recipes-kernel/linux/linux-maaxboard-src-5.10.inc`)
+  * Currently `sources/meta-imx/meta-bsp/recipes-kernel/linux/linux-imx_5.15.bb` and `linux-imx-headers_5.15.bb` modified. (=> Should be fixed at `recipes-kernel/linux/linux-maaxboard-src-5.10.inc`) -- verification pending.
 
 ```
 SRCBRANCH = "maaxboard_5.10.35_2.0.0"
