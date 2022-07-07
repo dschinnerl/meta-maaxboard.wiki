@@ -10,6 +10,24 @@ Just some notes if someone is "finding" this... please keep in mind that I'm a t
 * ~~u-boot needs to fixed to (2021 => 2022)~~ (u-boot-imx is still on 2021)
 * `ATF_PLATFORM`, `IMX_BOOT_SOC_TARGET`
 * https://www.mail-archive.com/openembedded-core@lists.openembedded.org/msg152274.html => `meta-maaxboard/images/lite-image.bb`
+
+```
+[dschinnerl@haw-wd1w meta-maaxboard]$ git diff images/lite-image.bb
+diff --git a/images/lite-image.bb b/images/lite-image.bb
+index fbca55e..fb715b7 100644
+--- a/images/lite-image.bb
++++ b/images/lite-image.bb
+@@ -66,5 +66,6 @@ CORE_IMAGE_EXTRA_INSTALL:append:maaxboardnano = "wifi-service"
+
+ inherit extrausers
+ EXTRA_USERS_PARAMS = "\
+-    usermod -P avnet root; \
++    usermod -p jKUb0FXDxNPAw root; \
+ "
++# avnet11
+[dschinnerl@haw-wd1w meta-maaxboard]$
+```
+
 * https://github.com/Avnet/linux-imx/tree/maaxboard_5.10.35_2.0.0
   * Currently `sources/meta-imx/meta-bsp/recipes-kernel/linux/linux-imx_5.15.bb` and `linux-imx-headers_5.15.bb` modified. (=> Should be fixed at `recipes-kernel/linux/linux-maaxboard-src-5.10.inc`) -- verification pending.
 
