@@ -8,7 +8,7 @@ Just some notes if someone is "finding" this... please keep in mind that I'm a t
 * Qt5 needs to be replaced by Qt6, disabled/removed for now. IMHO, of course.
 * `conf/local.conf.template`: `IMAGE_INSTALL:remove = "opencv"` (since it depends on Qt5)
 * ~~u-boot needs to fixed to (2021 => 2022)~~ (u-boot-imx is still on 2021)
-* Not sure, but it seems dts aren't compiled.
+* Not sure, but it seems dts aren't compiled. => so loading of "hdmi" and such doesn't work but it can be hacked....
 * `ATF_PLATFORM`, `IMX_BOOT_SOC_TARGET`
 * https://www.mail-archive.com/openembedded-core@lists.openembedded.org/msg152274.html => `meta-maaxboard/images/lite-image.bb`
 
@@ -60,4 +60,10 @@ Untracked files:
 	recipes-security/optee-imx/optee-os_%.imx.bbappend
 
 no changes added to commit (use "git add" and/or "git commit -a")
+
+---
+
+gcc  -E -Wp,-MMD,arch/arm64/boot/dts/freescale/.maaxboard-base.dtb.d.pre.tmp -nostdinc -I/home/dschinnerl/workspace/kirkstone/maaxboard/build/tmp/work-shared/maaxboard/kernel-source/scripts/dtc/include-prefixes -undef -D__DTS__ -x assembler-with-cpp -o arch/arm64/boot/dts/freescale/.maaxboard-base.dtb.dts.tmp /home/dschinnerl/workspace/kirkstone/maaxboard/build/tmp/work-shared/maaxboard/kernel-source/arch/arm64/boot/dts/freescale/maaxboard-base.dts ; ./scripts/dtc/dtc -O dtb -o arch/arm64/boot/dts/freescale/maaxboard-base.dtb -b 0 -i/home/dschinnerl/workspace/kirkstone/maaxboard/build/tmp/work-shared/maaxboard/kernel-source/arch/arm64/boot/dts/freescale/ -i/home/dschinnerl/workspace/kirkstone/maaxboard/build/tmp/work-shared/maaxboard/kernel-source/scripts/dtc/include-prefixes -Wno-interrupt_provider -Wno-unit_address_vs_reg -Wno-unit_address_format -Wno-avoid_unnecessary_addr_size -Wno-alias_paths -Wno-graph_child_address -Wno-simple_bus_reg -Wno-unique_unit_address -Wno-pci_device_reg  -d arch/arm64/boot/dts/freescale/.maaxboard-base.dtb.d.dtc.tmp arch/arm64/boot/dts/freescale/.maaxboard-base.dtb.dts.tmp ; cat arch/arm64/boot/dts/freescale/.maaxboard-base.dtb.d.pre.tmp arch/arm64/boot/dts/freescale/.maaxboard-base.dtb.d.dtc.tmp > arch/arm64/boot/dts/freescale/.maaxboard-base.dtb.d
+
+
 ```
