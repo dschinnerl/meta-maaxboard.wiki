@@ -9,7 +9,7 @@ Just some notes if someone is "finding" this... please keep in mind that I'm a t
 * Qt5 needs to be replaced by Qt6, disabled/removed for now. IMHO, of course.
 * `conf/local.conf.template`: `IMAGE_INSTALL:remove = "opencv"` (since it depends on Qt5)
 * ~~u-boot needs to fixed to (2021 => 2022)~~ (u-boot-imx is still on 2021)
-* Not sure, but it seems dts aren't compiled. => so loading of "hdmi" and such doesn't work but it can be hacked... (`recipes-kernel/linux/linux-imx_5.15.bbappend`)
+* ~~Not sure, but it seems dts aren't compiled. => so loading of "hdmi" and such doesn't work but it can be hacked... (`recipes-kernel/linux/linux-imx_5.15.bbappend`)~~
 * `ATF_PLATFORM`, `IMX_BOOT_SOC_TARGET`
 * https://www.mail-archive.com/openembedded-core@lists.openembedded.org/msg152274.html => `meta-maaxboard/images/lite-image.bb`
 
