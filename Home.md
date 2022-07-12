@@ -1,15 +1,15 @@
 Just some notes if someone is "finding" this... please keep in mind that I'm a total newbie regarging Yocto.
 
-* Only for maaxboard, not for mini or nano. (So in the end all references to those two will be removed. Should be dedicated branch or so. I assume the "configuration selection", e.g. `SOME_ENV_VAR_maaxboardnano` doesn't work anymore or was a hack anyway.)
+* Only for maaxboard, **not** for mini or nano. (So in the end all references to those two will be removed. Should be dedicated branch or so. I assume the "configuration selection", e.g. `SOME_ENV_VAR_maaxboardnano` doesn't work anymore or was a hack anyway.)
 * Some "bb" syntax has changed. Yocto contains a script for fixing this. (e.g. scripts/contrib/convert-overrides.py)
 * Regarding dhcpcd, https://docs.yoctoproject.org/3.2.3/ref-manual/migration-3.2.html#dhcp-server-client-replaced. I guess a newer version is in use so changing filename of recipe to dhcpcd_%.bbappend should work.
   * ./poky/documentation/migration-guides/release-notes-4.0.rst:- dhcpcd: upgrade 9.4.0 -> 9.4.1 => % should help
 * The same applies to recipes-security/optee-imx/optee-os_3.10.0.imx.bbappend => %, different version, 5.10
-* I didn't test these changes yet (I disabled those recipes for now).
+* ~~I didn't test these changes yet (I disabled those recipes for now).~~ => Most changes have been validated. There may be some rough edges left.
 * Qt5 needs to be replaced by Qt6, disabled/removed for now. IMHO, of course.
 * `conf/local.conf.template`: `IMAGE_INSTALL:remove = "opencv"` (since it depends on Qt5)
 * ~~u-boot needs to fixed to (2021 => 2022)~~ (u-boot-imx is still on 2021)
-* ~~Not sure, but it seems dts aren't compiled. => so loading of "hdmi" and such doesn't work but it can be hacked... (`recipes-kernel/linux/linux-imx_5.15.bbappend`)~~
+* ~~Not sure, but it seems dts aren't compiled. => so loading of "hdmi" and such doesn't work but it can be hacked... (`recipes-kernel/linux/linux-imx_5.15.bbappend`)~~ => `KERNEL_DTC_FLAGS = "-@"` required.
 * `ATF_PLATFORM`, `IMX_BOOT_SOC_TARGET`
 * https://www.mail-archive.com/openembedded-core@lists.openembedded.org/msg152274.html => `meta-maaxboard/images/lite-image.bb`
 
